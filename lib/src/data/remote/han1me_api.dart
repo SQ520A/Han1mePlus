@@ -616,7 +616,7 @@ class Han1meApi {
       RegExp(r'''const\s+source\s*=\s*['"]([^'"]+)['"]'''),
       RegExp(r'''["']?(?:file|src)["']?\s*:\s*['"]([^'"]+)['"]'''),
       RegExp(r'''sources\s*:\s*\[\s*['"]([^'"]+)['"]'''),
-      RegExp(r'''https?://[^"'<>\s\\]*?\.(?:m3u8|mp4)(?:\?[^"'<>\s\\]*?)?(?=["'<>\s\\]|$)'''),
+      RegExp(r'''(https?://[^"'<>\s\\]*?\.(?:m3u8|mp4)(?:\?[^"'<>\s\\]*?)?)(?=["'<>\s\\]|$)'''),
     ];
     final byUrl = <String>[];
     final seen = <String>{};

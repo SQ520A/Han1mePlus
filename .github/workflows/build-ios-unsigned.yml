@@ -1,0 +1,42 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.8'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build iOS release without codesigning
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        run: |
+          set -e
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          IPA_NAME="Han1mePlus-1.2.7-fixed.ipa"
+          rm -rf Payload "$IPA_NAME"
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -y "$IPA_NAME" Payload
+          ls -lh "$IPA_NAME"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: han1meplus-1.2.7-fixed-ipa
+          path: Han1mePlus-1.2.7-fixed.ipa
+          if-no-files-found: error
